@@ -5,12 +5,14 @@ import (
 	"fmt"
 )
 
+// Student predstavlja studenta z imenom, priimkom in seznamom ocen.
 type Student struct {
 	Ime     string
 	Priimek string
 	Ocene   []int
 }
 
+// DodajOceno doda oceno študentu z dano vpisno številko.
 func DodajOceno(studenti map[string]Student, vpisnaStevilka string, ocena int) error {
 	if ocena < 0 || ocena > 10 {
 		return errors.New("Ocena ni veljavna")
@@ -25,6 +27,7 @@ func DodajOceno(studenti map[string]Student, vpisnaStevilka string, ocena int) e
 	return errors.New("Student ne obstaja")
 }
 
+// Povprecje izračuna povprečno oceno študenta z dano vpisno številko.
 func Povprecje(studenti map[string]Student, vpisnaStevilka string) float64 {
 	if student, o := studenti[vpisnaStevilka]; o {
 		if len(student.Ocene) < 6 {
@@ -43,12 +46,14 @@ func Povprecje(studenti map[string]Student, vpisnaStevilka string) float64 {
 	return -1.0
 }
 
+// IzpisRedovalnice izpiše vse študente in njihove ocene.
 func IzpisRedovalnice(studenti map[string]Student) {
 	for vpisna, student := range studenti {
 		fmt.Printf("Vpisna številka: %s, Ime: %s, Priimek: %s, Ocene: %v\n", vpisna, student.Ime, student.Priimek, student.Ocene)
 	}
 }
 
+// IzpisiKoncniUspeh izpiše končni uspeh vseh študentov.
 func IzpisiKoncniUspeh(studenti map[string]Student) {
 	for vpisna, student := range studenti {
 		povprecje := Povprecje(studenti, vpisna)
